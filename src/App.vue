@@ -4,6 +4,8 @@ import { ref, computed } from 'vue';
 const newTask = ref('');
 const tasks = ref([]);
 const filter = ref("all");
+
+//Adds a new task to the list
 function addTask() {
     const title = newTask.value.trim();
     if (!title) return;
@@ -11,19 +13,25 @@ function addTask() {
     newTask.value = '';
 }
 
+
+//Toggles all task's done status
 function toggleTask(id){
     const t = tasks.value.find(t => t.id === id);
     if (t) t.done = !t.done;
 }
 
+
+//Checks or unchecks all tasks
 function setAll(checked){
     tasks.value.forEach(t => (t.done = checked));
 }
 
+//Clears all completed tasks 
 function clearCompleted(){
     tasks.value = tasks.value.filter(t => !t.done); 
 }
 
+//Delete task with confirmation
 function deleteTask(id){
     const task = tasks.value.find(t => t.id === id);
     if(!task) return;
@@ -34,11 +42,15 @@ function deleteTask(id){
     }
 }
 
+//Displays the total number of tasks, completed tasks, and active tasks
+
 const totalCount = computed(() => tasks.value.length);
 const completedCount =  computed(() => tasks.value.filter(t => t.done).length);
 const activeCount = computed(() => totalCount.value - completedCount.value);
 // const allDone = computed(() => totalCount.value > 0 && completedCount.value === totalCount.value);
 
+
+//Filters the list of all tasks - Active / Completed / All
 const filteredTasks = computed(() => {
     switch (filter.value){
       case "active":
